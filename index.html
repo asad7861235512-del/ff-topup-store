@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FF TopUp Store - Official</title>
+    <style>
+        :root {
+            --primary: #ffb703;
+            --secondary: #fb8500;
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text: #ffffff;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 15px;
+            direction: rtl;
+        }
+
+        .header {
+            text-align: center;
+            padding: 20px 0;
+            background: linear-gradient(45deg, var(--secondary), var(--primary));
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            margin: 20px 0 10px 0;
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .card:hover, .card.selected {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            background-color: #334155;
+        }
+
+        .card h3 {
+            margin: 5px 0;
+            font-size: 16px;
+        }
+
+        .card .price {
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .input-group {
+            margin: 25px 0;
+            background: var(--card-bg);
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #334155;
+            background: #0f172a;
+            color: white;
+            box-sizing: border-box;
+            font-size: 16px;
+            text-align: left;
+        }
+
+        .payment-info {
+            background: #1e293b;
+            border-right: 4px solid var(--primary);
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .payment-info p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: #25d366;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .btn-submit:hover {
+            background: #1eb954;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Free Fire Official Top-Up Store</h1>
+        <p>فاسٹ اور بااعتماد ٹاپ اپ سروس</p>
+    </div>
+
+    <!-- UID Input -->
+    <div class="input-group">
+        <label for="uid">اپنی Free Fire Player UID درج کریں:</label>
+        <input type="number" id="uid" placeholder="مثال: 1234567890">
+    </div>
+
+    <!-- Memberships -->
+    <div class="section-title">ممبرشپ پیکس (Memberships)</div>
+    <div class="grid">
+        <div class="card" onclick="selectItem('Weekly Membership', 450)">
+            <h3>Weekly</h3>
+            <div class="price">Rs. 450</div>
+        </div>
+        <div class="card" onclick="selectItem('Monthly Membership', 1500)">
+            <h3>Monthly</h3>
+            <div class="price">Rs. 1,500</div>
+        </div>
+    </div>
+
+    <!-- Diamond Packs -->
+    <div class="section-title">ڈائمنڈ پیکس (Diamond Packs)</div>
+    <div class="grid">
+        <div class="card" onclick="selectItem('25 Diamonds', 45)">
+            <h3>25 Diamonds</h3>
+            <div class="price">Rs. 45</div>
+        </div>
+        <div class="card" onclick="selectItem('50 Diamonds', 85)">
+            <h3>50 Diamonds</h3>
+            <div class="price">Rs. 85</div>
+        </div>
+        <div class="card" onclick="selectItem('100 Diamonds', 160)">
+            <h3>100 Diamonds</h3>
+            <div class="price">Rs. 160</div>
+        </div>
+        <div class="card" onclick="selectItem('310 Diamonds', 450)">
+            <h3>310 Diamonds</h3>
+            <div class="price">Rs. 450</div>
+        </div>
+        <div class="card" onclick="selectItem('520 Diamonds', 750)">
+            <h3>520 Diamonds</h3>
+            <div class="price">Rs. 750</div>
+        </div>
+        <div class="card" onclick="selectItem('1060 Diamonds', 1500)">
+            <h3>1060 Diamonds</h3>
+            <div class="price">Rs. 1,500</div>
+        </div>
+    </div>
+
+    <!-- Payment Details -->
+    <div class="section-title">پیمنٹ کا طریقہ</div>
+    <div class="payment-info">
+        <p><strong>JazzCash / Easypaisa Number:</strong> 03025488243</p>
+        <p><strong>Account Title:</strong> Nasar Hyat</p>
+        <p style="color: var(--primary); margin-top: 10px;">* پیسے اوپر دیے گئے نمبر پر بھیج کر نیچے بٹن پر کلک کریں اور واٹس ایپ پر اسکرین شاٹ بھیجیں۔</p>
+    </div>
+
+    <button class="btn-submit" onclick="sendOrder()">آرڈر واٹس ایپ پر بھیجیں</button>
+
+    <script>
+        let selectedPackage = '';
+        let selectedPrice = 0;
+
+        function selectItem(packName, price) {
+            selectedPackage = packName;
+            selectedPrice = price;
+            
+            // Highlight selected card
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => card.classList.remove('selected'));
+            event.currentTarget.classList.add('selected');
+        }
+
+        function sendOrder() {
+            const uid = document.getElementById('uid').value;
+            const whatsappNumber = "923025488243";
+
+            if (!uid) {
+                alert("براہ کرم اپنی Player UID درج کریں۔");
+                return;
+            }
+
+            if (!selectedPackage) {
+                alert("براہ کرم کوئی ایک پیکیج منتخب کریں۔");
+                return;
+            }
+
+            const message = `سلام! میں نے ٹاپ اپ کے لیے پیسے بھیج دیے ہیں۔%0A%0A*آرڈر کی تفصیلات:*%0A- *Player UID:* ${uid}%0A- *پیکیج:* ${selectedPackage}%0A- *قیمت:* Rs. ${selectedPrice}%0A- *Account Name:* Nasar Hyat%0A%0Aبراہ کرم جلد از جلد ڈائمنڈز ٹاپ اپ کر دیں۔`;
+
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${message}`;
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
